@@ -8,7 +8,7 @@ GNOME Shell extension that shows how much of your Claude plan you have used in t
 
 ## How it works
 
-The `claude_usage.py` script (installed as `claude-usage`) reads the login the Claude app / Claude Code keeps in `~/.claude/.credentials.json` and queries the same endpoint used by the `/usage` command. The script never refreshes or prints the token; the app itself refreshes it.
+The `claude_usage.py` script (installed as `claude-usage`) reads the login the Claude app / Claude Code keeps in `~/.claude/.credentials.json` and queries the same endpoint used by the `/usage` command. The script never prints the token. When the access token expires (they last about 8 hours) it renews it with the refresh token, the same way Claude Code does, and updates the credentials file atomically (mode 600) under a lock, so Claude Code keeps working. If the renewal fails, the file is left untouched and the last known value is shown dimmed; run `claude` and use `/login` to sign in again.
 
 > The endpoint is undocumented and may change without notice.
 
@@ -28,4 +28,4 @@ For another version: `./build-deb.sh 1.1.0`.
 
 - GNOME Shell 45 to 49
 - Python 3
-- Logged in to the Claude app or Claude Code
+- Logged in to Claude Code (`claude`, then `/login`), which creates `~/.claude/.credentials.json`
